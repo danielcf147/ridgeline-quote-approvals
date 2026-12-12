@@ -41,3 +41,25 @@
 - user_prompt: "start phase 2"
 - assistant_response_summary: "Built Phase 2. app/db.py: Database (sqlite3) with tables quotes, approvals, audit_log (who, action, allowed, status_before, status_after, detail, when); seed(), transition() in one transaction, audit_denied(). app/workflow.py: decide() role/status rules (signoff only by quote_specialist from pending_signoff -> approved if specialist_only else pending_approval; approve/reject only by routed approver from pending_approval; specialist may reject at pending_signoff; duplicates accept no actions; optional block_self_signoff). app/main.py: create_app(settings, seeder) with lifespan seeding an empty DB from the Phase 1 pipeline; endpoints GET /quotes, GET /quotes/{id}, POST /quotes/{id}/signoff|approve|reject (X-User-Id checked against approvers.csv, 403 + audited denial), GET /audit?quote_id=. tests/conftest.py (FakeStock, synthetic TEST-10 part), tests/test_approval_rules.py (20 tests: tiers, 15%/25%/$25,000 boundaries, backup and backup chain, duplicates, retries exhausted, retry_after cap, no retry on 4xx), tests/test_api.py (9 tests: roles, audited 403s, full flow, audit trail). requirements.txt, .env.example, pytest.ini, *.db added to .gitignore. Ran in Windows .venv: pytest -q 29 passed (1 Starlette httpx deprecation warning); test_approval_rules.py -v 20 passed; uvicorn smoke test GET /quotes 200 with 10 quotes."
 - files_affected: "app/db.py, app/workflow.py, app/main.py, tests/__init__.py, tests/conftest.py, tests/test_approval_rules.py, tests/test_api.py, tests/.gitkeep (deleted), requirements.txt, .env.example, pytest.ini, .gitignore"
+
+---
+- timestamp: "2026-12-12T14:46:00Z"
+- user_prompt: "show git status, then commit and push phase 2"
+- assistant_response_summary: "Showed git status on main (log.md, .gitignore modified; tests/.gitkeep deleted; Phase 2 files untracked). Appended the Phase 2 log entry, created branch claude/project-thread-b7qi39 from main, staged app, tests, requirements.txt, .env.example, pytest.ini, .gitignore, .chat-history/log.md, committed e777cef (Phase 2: SQLite storage, FastAPI endpoints, roles, audit log, tests; 12 files, +724) and pushed it to origin/claude/project-thread-b7qi39 (new branch, no force). main not updated yet; asked whether to fast-forward and push main."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-12T14:47:00Z"
+- user_prompt: "Chose \"Push Phase 2 to main\" (fast-forward main to the Phase 2 commit and push main without force)"
+- assistant_response_summary: "Stashed the uncommitted log.md change, checked out main, ran git merge --ff-only claude/project-thread-b7qi39 (9edd2fd..e777cef), pushed origin main (9edd2fd..e777cef main -> main, no force), returned to claude/project-thread-b7qi39 and popped the stash. main and origin/main are at e777cef; only .chat-history/log.md is modified and uncommitted."
+- files_affected: "none"
+---
+- timestamp: "2026-12-12T14:55:00Z"
+- user_prompt: "start phase 3"
+- assistant_response_summary: "Built scripts/reliability_demo.py: starts data/mock_stock_api.py as a subprocess on a free port (start_mock/stop), captures app.stock retry logs (Capture handler) and runs 5 scenarios: scenario_retries (MOCK_FAILURE_RATE=0.1, repeats until a retry is seen), scenario_exhausted (MOCK_FAILURE_RATE=1, 4 attempts per lookup, drafts flagged 'stock unavailable after retries', nothing raises), scenario_stale_export (PROCESSING_TIME=2026-10-12T15:00:00-05:00, export 37h old flagged vs none at 09:30), scenario_duplicate (DQ-24102 vs DQ-24110, one stock lookup), scenario_roles (FastAPI TestClient on a temp DB: 4 denied attempts audited, S02 signoff and U04 approve 200, audit trail). Writes outputs/reliability_report.md with Tested/Expected/Actual/PASS-FAIL per scenario; does not touch outputs/routing_results.json or app code. Run result: 5/5 PASS, exit code 0."
+- files_affected: "scripts/reliability_demo.py, outputs/reliability_report.md"
+---
+- timestamp: "2026-12-12T14:53:00Z"
+- user_prompt: "show git status, then commit and push phase 3"
+- assistant_response_summary: "Showed git status (log.md modified; scripts/reliability_demo.py and outputs/reliability_report.md untracked). Created branch claude/project-thread-9xl3ar from e777cef, staged scripts/reliability_demo.py, outputs/reliability_report.md and .chat-history/log.md, committed 'Phase 3: reliability demo and report' and pushed it to origin/claude/project-thread-9xl3ar. Did not push to main (no explicit permission for main)."
+- files_affected: "scripts/reliability_demo.py, outputs/reliability_report.md"

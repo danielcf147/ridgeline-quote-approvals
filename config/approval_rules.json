@@ -1,0 +1,36 @@
+{
+  "_comment": "Ridgeline approval policy. Edit this file to change thresholds or roles; no code change needed. Money and percentages are strings so they load as exact Decimals.",
+  "specialist_role": "quote_specialist",
+  "tiers": [
+    {
+      "name": "vp",
+      "approver_role": "vp_sales",
+      "match_customer_region": false,
+      "when_discount_pct_over": "25"
+    },
+    {
+      "name": "regional_manager",
+      "approver_role": "regional_manager",
+      "match_customer_region": true,
+      "when_discount_pct_over": "15",
+      "or_net_total_at_least": "25000"
+    },
+    {
+      "name": "specialist_only",
+      "approver_role": null
+    }
+  ],
+  "min_extraction_confidence": "0.85",
+  "stale_stock_hours": 24,
+  "stale_export_hours": 36,
+  "duplicate_window_hours": 24,
+  "max_backup_hops": 3,
+  "block_self_signoff": false,
+  "stock_api": {
+    "timeout_seconds": 2,
+    "max_retries": 3,
+    "backoff_base_seconds": 0.5,
+    "max_retry_after_seconds": 5,
+    "batch_size": 50
+  }
+}

@@ -63,3 +63,13 @@
 - user_prompt: "show git status, then commit and push phase 3"
 - assistant_response_summary: "Showed git status (log.md modified; scripts/reliability_demo.py and outputs/reliability_report.md untracked). Created branch claude/project-thread-9xl3ar from e777cef, staged scripts/reliability_demo.py, outputs/reliability_report.md and .chat-history/log.md, committed 'Phase 3: reliability demo and report' and pushed it to origin/claude/project-thread-9xl3ar. Did not push to main (no explicit permission for main)."
 - files_affected: "scripts/reliability_demo.py, outputs/reliability_report.md"
+---
+- timestamp: "2026-12-12T14:54:00Z"
+- user_prompt: "Chose \"Push Phase 3 to main\" on the decision card asking \"Push the Phase 3 commit to main on GitHub?\""
+- assistant_response_summary: "Checked out main, fast-forwarded it to d8adc7b (git merge --ff-only claude/project-thread-9xl3ar) and pushed origin main without force (e777cef..d8adc7b). Stayed on main."
+- files_affected: "none"
+---
+- timestamp: "2026-12-12T15:00:00Z"
+- user_prompt: "start phase 4"
+- assistant_response_summary: "Wrote README.md with exactly the headings # Ridgeline Quote Approvals / ## Repository / ## How to Run / ## Approach / ## Reliability / ## Production. Repository link and layout; Windows Command Prompt steps (venv, pip install -r requirements.txt, mock with MOCK_FAILURE_RATE=0.1, scripts\\process_drafts.py, uvicorn app.main:app --port 8000 with curl X-User-Id examples, pytest -q, pytest tests\\test_approval_rules.py -v, scripts\\reliability_demo.py) and env var table; Approach covers pipeline, workflow, ambiguity resolutions and sample results table; Reliability covers retry policy, stale data, deterministic time, read-only inputs, atomic transitions, 29 tests and the 5/5 demo; Production has a Mermaid diagram and bullets on deployment without writing to SAP (read-only replica user, existing send process, SSO), monitoring incl. draft-to-approval time, rules in a versioned table with effective dates, and a two-week plan. Not committed."
+- files_affected: "README.md"
